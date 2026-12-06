@@ -1,0 +1,20 @@
+{
+  "name": "mineguard-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor Android shell for the MineGuard PWA. This does NOT replace the Flask backend or the web app - it just wraps the same PWA (served from your deployed MineGuard URL) in a native Android WebView so it can be built into an installable APK.",
+  "scripts": {
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android",
+    "cap:run": "cap run android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/splash-screen": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0"
+  }
+}

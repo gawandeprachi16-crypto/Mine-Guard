@@ -1,0 +1,57 @@
+# Environment & secrets
+.env
+*.env
+.env.*
+!.env.example
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Testing, linting & coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+
+# Local databases & Flask instance
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Uploaded evidence & logs
+uploads/
+*.log
+logs/
+
+# Node & Capacitor Android build artifacts
+node_modules/
+.gradle/
+*.apk
+*.aab
+android/build/
+android/app/build/
+
+# Unused root prototype & internal engineering notes (kept locally only)
+/index.html
+FIX_REPORT.md
+EMAIL_LINKING_FIX_REPORT.md
+STABILIZATION_STATUS.md
+
+# IDE & OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

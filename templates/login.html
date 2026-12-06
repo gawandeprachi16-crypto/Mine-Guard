@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F1B2E">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icons/icon-192.png">
+<title>MineGuard - Employee Login</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+/* ===================== Login Split & Visual Layout ===================== */
+.login-page-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg, #F1F4F8);
+  padding: 24px 16px;
+}
+
+.login-frame {
+  display: flex;
+  align-items: stretch;
+  background: var(--panel, #FFFFFF);
+  border: 1px solid var(--line, #E4E8EE);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 27, 46, 0.16);
+  overflow: hidden;
+  max-width: 920px;
+  width: 100%;
+}
+
+/* Worker Visual Side */
+.login-visual-panel {
+  flex: 1.1;
+  background: linear-gradient(145deg, #0E1A2E 0%, #172844 100%);
+  border-right: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-visual-panel::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 65% 45%, rgba(245, 166, 35, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.visual-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245, 166, 35, 0.12);
+  border: 1px solid rgba(245, 166, 35, 0.25);
+  color: #F5A623;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  width: fit-content;
+  z-index: 2;
+}
+
+.visual-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2ED573;
+  box-shadow: 0 0 8px #2ED573;
+}
+
+.worker-illustration-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0;
+  z-index: 1;
+}
+
+.worker-svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.visual-footer-info {
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 16px;
+}
+
+.visual-footer-title {
+  color: var(--paper, #FFFFFF);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.visual-footer-sub {
+  color: var(--paper-dim, #94A3B8);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Form Side */
+.login-form-panel {
+  flex: 1;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 340px;
+}
+
+.login-header {
+  margin-bottom: 24px;
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.login-logo .mark {
+  width: 36px;
+  height: 36px;
+  background: var(--amber, #F5A623);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0F1B2E;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.login-logo .name {
+  font-family: var(--font-display, inherit);
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.3px;
+  color: var(--paper, #1B2430);
+}
+
+.login-sub {
+  color: var(--paper-dim, #6B7688);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.login-error {
+  background: var(--critical-bg, #FBEAE9);
+  color: var(--critical, #DC4C41);
+  border: 1px solid var(--critical, #DC4C41);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: none;
+  line-height: 1.4;
+}
+
+.login-success {
+  background: var(--ok-bg, #E7F7EE);
+  color: var(--ok, #24A26D);
+  border: 1px solid var(--ok, #24A26D);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: none;
+  line-height: 1.4;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--paper-dim, #6B7688);
+  margin-bottom: 6px;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line, #E4E8EE);
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: var(--panel, #FFFFFF);
+  color: var(--paper, #1B2430);
+  transition: border-color .15s ease, box-shadow .15s ease;
+  box-sizing: border-box;
+}
+
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--amber, #F2A93B);
+  box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.18);
+}
+
+.field select option {
+  background: var(--panel, #FFFFFF);
+  color: var(--paper, #1B2430);
+}
+
+.forgot-toggle-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+  margin-bottom: 18px;
+}
+
+.forgot-toggle {
+  color: var(--paper-dim, #6B7688);
+  font-size: 12.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+
+.forgot-toggle:hover {
+  color: #F5A623;
+  text-decoration: underline;
+}
+
+.btn-login {
+  width: 100%;
+  background: var(--amber, #F2A93B);
+  color: var(--panel-2, #0F1B2E);
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background .15s ease, opacity .15s ease;
+}
+
+.btn-login:hover:not(:disabled) {
+  background: var(--amber-deep, #D98F1F);
+}
+
+.btn-login:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(15, 27, 46, 0.25);
+  border-top-color: #0F1B2E;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Forgot Password Panel */
+.forgot-panel {
+  display: none;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #E4E8EE);
+}
+
+.btn-recovery {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--line, #E4E8EE);
+  color: var(--paper, #1B2430);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.btn-recovery:hover:not(:disabled) {
+  background: var(--line-soft, #EEF1F5);
+  border-color: var(--paper-faint, #9AA3B2);
+}
+
+.login-help {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #E4E8EE);
+  font-size: 11.5px;
+  color: var(--paper-faint, #9AA3B2);
+  line-height: 1.5;
+}
+
+/* ===================== Responsive Rules ===================== */
+@media (max-width: 820px) {
+  .login-frame {
+    flex-direction: column;
+    max-width: 440px;
+  }
+
+  .login-visual-panel {
+    padding: 24px 24px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  }
+
+  .worker-illustration-wrap {
+    padding: 10px 0 6px;
+  }
+
+  .worker-svg {
+    max-width: 180px;
+  }
+
+  .visual-footer-info {
+    display: none;
+  }
+
+  .login-form-panel {
+    padding: 28px 24px;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page-container {
+    padding: 12px 8px;
+  }
+
+  .login-frame {
+    border-radius: 12px;
+  }
+
+  .worker-svg {
+    max-width: 140px;
+  }
+
+  .login-visual-panel {
+    padding: 18px 18px 12px;
+  }
+
+  .login-form-panel {
+    padding: 22px 18px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="login-page-container">
+  <div class="login-frame">
+    <!-- Visual Panel: Professional Mining Field Worker -->
+    <div class="login-visual-panel">
+      <div class="visual-badge">Mining Operations &amp; Safety</div>
+
+      <div class="worker-illustration-wrap">
+        <svg class="worker-svg" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MineGuard Safety Shield">
+          <defs>
+            <radialGradient id="shieldGlow" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#F5A623" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#0E1A2E" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="shieldBodyGrad" x1="160" y1="60" x2="160" y2="310" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1E3A5F"/>
+              <stop offset="100%" stop-color="#0E1A2E"/>
+            </linearGradient>
+            <linearGradient id="shieldStroke" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5A623"/>
+              <stop offset="100%" stop-color="#D98207"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer ambient glow -->
+          <ellipse cx="160" cy="200" rx="145" ry="155" fill="url(#shieldGlow)"/>
+
+          <!-- Orbiting data ring -->
+          <ellipse cx="160" cy="195" rx="138" ry="138" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="5 7" opacity="0.5"/>
+          <ellipse cx="160" cy="195" rx="118" ry="118" stroke="#243B5E" stroke-width="0.8" stroke-dasharray="3 9" opacity="0.35"/>
+
+          <!-- Accent dots on ring -->
+          <circle cx="160" cy="57" r="3.5" fill="#F5A623" opacity="0.8"/>
+          <circle cx="298" cy="195" r="3.5" fill="#F5A623" opacity="0.5"/>
+          <circle cx="22" cy="195" r="3.5" fill="#F5A623" opacity="0.5"/>
+          <circle cx="258" cy="97" r="2.5" fill="#F5A623" opacity="0.4"/>
+          <circle cx="62" cy="97" r="2.5" fill="#F5A623" opacity="0.4"/>
+
+          <!-- Shield body -->
+          <path d="M160 55 L258 100 L258 195 C258 258 220 305 160 330 C100 305 62 258 62 195 L62 100 Z"
+                fill="url(#shieldBodyGrad)" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Inner shield border highlight -->
+          <path d="M160 72 L244 112 L244 193 C244 248 210 290 160 312 C110 290 76 248 76 193 L76 112 Z"
+                fill="none" stroke="#F5A623" stroke-width="1" stroke-linejoin="round" opacity="0.25"/>
+
+          <!-- Helmet icon inside shield -->
+          <!-- Helmet dome -->
+          <path d="M118 185 C118 155 140 140 160 140 C180 140 202 155 202 185 Z" fill="#F5A623"/>
+          <!-- Helmet highlight -->
+          <path d="M125 180 C125 158 143 146 160 146" stroke="#FFCD6B" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+          <!-- Helmet brim -->
+          <rect x="110" y="185" width="100" height="10" rx="5" fill="#D98207"/>
+          <!-- Helmet ridge -->
+          <rect x="156" y="140" width="8" height="45" rx="4" fill="#D98207"/>
+          <!-- Headlamp -->
+          <rect x="149" y="158" width="22" height="16" rx="4" fill="#0B1320" stroke="#243B5E" stroke-width="1.5"/>
+          <circle cx="160" cy="166" r="5.5" fill="#E2E8F0"/>
+          <circle cx="160" cy="166" r="3" fill="#38BDF8" filter="url(#glow)"/>
+
+          <!-- Chin strap -->
+          <path d="M110 190 C110 212 135 222 160 224 C185 222 210 212 210 190" stroke="#243B5E" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- Visor -->
+          <path d="M120 189 C120 183 200 183 200 189 C200 196 120 196 120 189Z" fill="#0B1320" opacity="0.85" stroke="#F5A623" stroke-width="1"/>
+
+          <!-- Checkmark / tick below helmet -->
+          <path d="M140 232 L154 248 L180 220" stroke="#2ED573" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+          <!-- Outer shield border glowing line -->
+          <path d="M160 55 L258 100 L258 195 C258 258 220 305 160 330 C100 305 62 258 62 195 L62 100 Z"
+                fill="none" stroke="#F5A623" stroke-width="1" stroke-linejoin="round" opacity="0.35"/>
+
+          <!-- Bottom label bar -->
+          <rect x="90" y="338" width="140" height="26" rx="13" fill="#F5A623" opacity="0.12" stroke="#F5A623" stroke-width="1" opacity="0.3"/>
+          <text x="160" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#F5A623" letter-spacing="1.5" font-family="system-ui,sans-serif" opacity="0.9">SAFETY FIRST</text>
+        </svg>
+      </div>
+
+      <div class="visual-footer-info">
+        <div class="visual-footer-title">MineGuard Safety Governance</div>
+        <div class="visual-footer-sub">Statutory role-based authentication and operational site accountability.</div>
+      </div>
+    </div>
+
+    <!-- Login Form Panel -->
+    <div class="login-form-panel">
+      <div class="login-header">
+        <div class="login-logo">
+          <div class="mark">MG</div>
+          <div class="name">MINEGUARD</div>
+        </div>
+        <p class="login-sub">Digital Governance &amp; Mine Operations</p>
+      </div>
+
+      <div class="login-error" id="loginError" role="alert"></div>
+      <div class="login-success" id="loginSuccess" role="status"></div>
+
+      <form id="loginForm" action="javascript:void(0);" method="POST" novalidate>
+        <div class="field">
+          <label for="employeeId">Employee ID / PRN</label>
+          <input type="text" id="employeeId" name="employee_id" placeholder="e.g. MNE001" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label for="role">Assigned Role</label>
+          <select id="role" name="role" required>
+            <option value="" disabled selected>Select your assigned role...</option>
+            <option value="worker">Worker</option>
+            <option value="inspector">Inspector</option>
+            <option value="manager">Mine Manager</option>
+            <option value="action_officer">Action Officer</option>
+            <option value="head_office">Head Office</option>
+            <option value="regulatory">Regulatory Authority</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+        </div>
+
+        <div class="forgot-toggle-wrap">
+          <a class="forgot-toggle" id="toggleForgotBtn">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+      </form>
+
+      <!-- Password Recovery Panel -->
+      <div class="forgot-panel" id="forgotPanel">
+        <p class="login-sub" style="margin-bottom: 12px; font-weight: 600; color: var(--paper, #1B2430);">Account Password Recovery</p>
+        <form id="forgotForm" action="javascript:void(0);" method="POST" novalidate>
+          <div class="field">
+            <label for="forgotEmail">Registered Work Email</label>
+            <input type="email" id="forgotEmail" name="email" placeholder="e.g. yourname@company.com" required>
+          </div>
+          <button type="submit" class="btn-recovery" id="forgotBtn">Send Recovery Link</button>
+        </form>
+      </div>
+
+      <div class="login-help">
+        Access restricted to authorized personnel in the Mine Employee Registry. Accounts are managed by your System Administrator.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Extract CSRF Token from document cookies
+function getCsrfToken() {
+  var match = document.cookie.match(/(?:^|;\s*)csrf_token=([^;]+)/);
+  return match ? decodeURIComponent(match[1]) : '';
+}
+
+var form = document.getElementById('loginForm');
+var errBox = document.getElementById('loginError');
+var successBox = document.getElementById('loginSuccess');
+var btn = document.getElementById('loginBtn');
+var _submitting = false;
+
+function showError(msg) {
+  errBox.textContent = msg;
+  errBox.style.display = 'block';
+  successBox.style.display = 'none';
+}
+
+function showSuccess(msg) {
+  successBox.textContent = msg;
+  successBox.style.display = 'block';
+  errBox.style.display = 'none';
+}
+
+// Master Login Submission Handler
+async function handleLogin(e) {
+  if (e) e.preventDefault();
+
+  if (_submitting) return;
+
+  var empEl = document.getElementById('employeeId');
+  var roleEl = document.getElementById('role');
+  var pwdEl = document.getElementById('password');
+
+  var employee_id = (empEl.value || '').trim();
+  var role = roleEl.value;
+  var password = pwdEl.value || '';
+
+  if (!employee_id || !role || !password) {
+    showError('Please enter your Employee ID, select your role, and enter your password.');
+    return;
+  }
+
+  _submitting = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Signing in...';
+  errBox.style.display = 'none';
+  successBox.style.display = 'none';
+
+  var headers = {'Content-Type': 'application/json'};
+  var csrf = getCsrfToken();
+  if (csrf) headers['X-CSRF-Token'] = csrf;
+
+  try {
+    var res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({ employee_id: employee_id, role: role, password: password })
+    });
+
+    var data = await res.json().catch(function() { return {}; });
+    if (!res.ok) {
+      showError(data.error || 'Invalid Employee ID, role, or password.');
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+      _submitting = false;
+      return;
+    }
+
+    btn.textContent = 'Authenticated. Redirecting...';
+    window.location.href = '/';
+  } catch (err) {
+    showError('Could not reach the authentication server. Please try again.');
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+    _submitting = false;
+  }
+}
+
+// Attach submit event listener to the form
+form.addEventListener('submit', handleLogin);
+
+// Enter Key Handler for all form inputs & select
+form.querySelectorAll('input, select').forEach(function(input) {
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!_submitting) {
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else {
+          handleLogin(e);
+        }
+      }
+    }
+  });
+});
+
+// Forgot Password Panel Toggle
+var forgotToggleBtn = document.getElementById('toggleForgotBtn');
+var forgotPanel = document.getElementById('forgotPanel');
+forgotToggleBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  var isOpen = forgotPanel.style.display === 'block';
+  forgotPanel.style.display = isOpen ? 'none' : 'block';
+  if (!isOpen) {
+    document.getElementById('forgotEmail').focus();
+  }
+});
+
+// Forgot Password Form Submission
+var forgotForm = document.getElementById('forgotForm');
+var forgotBtn = document.getElementById('forgotBtn');
+var _forgotSubmitting = false;
+
+async function handleForgot(e) {
+  if (e) e.preventDefault();
+  if (_forgotSubmitting) return;
+
+  var email = (document.getElementById('forgotEmail').value || '').trim();
+  if (!email) {
+    showError('Please provide your registered work email.');
+    return;
+  }
+
+  _forgotSubmitting = true;
+  errBox.style.display = 'none';
+  successBox.style.display = 'none';
+  forgotBtn.textContent = 'Sending recovery request...';
+  forgotBtn.disabled = true;
+
+  var headers = {'Content-Type': 'application/json'};
+  var csrf = getCsrfToken();
+  if (csrf) headers['X-CSRF-Token'] = csrf;
+
+  try {
+    var res = await fetch('/api/auth/forgot-password', {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({ email: email })
+    });
+
+    var data = await res.json().catch(function() { return {}; });
+    if (!res.ok) {
+      showError(data.error || 'Failed to dispatch recovery request.');
+    } else {
+      showSuccess(data.message || 'If this email is registered in MineGuard, a recovery email has been dispatched.');
+      forgotPanel.style.display = 'none';
+    }
+  } catch (err) {
+    showError('Could not reach the server. Please try again.');
+  } finally {
+    forgotBtn.textContent = 'Send Recovery Link';
+    forgotBtn.disabled = false;
+    _forgotSubmitting = false;
+  }
+}
+
+forgotForm.addEventListener('submit', handleForgot);
+document.getElementById('forgotEmail').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!_forgotSubmitting) {
+      if (typeof forgotForm.requestSubmit === 'function') {
+        forgotForm.requestSubmit();
+      } else {
+        handleForgot(e);
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

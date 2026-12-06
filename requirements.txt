@@ -1,0 +1,18 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.1.0
+SQLAlchemy==2.0.52
+Werkzeug==3.0.3
+python-dotenv==1.2.2
+psycopg2-binary==2.9.12
+APScheduler==3.10.4
+
+# Optional - only needed for OCR-based compliance document digitization.
+# Requires the system packages `tesseract-ocr` and `poppler-utils` to also be installed.
+pytesseract==0.3.13
+pdf2image==1.17.0
+Pillow==12.1.1
+
+PyJWT>=2.8.0
+requests>=2.31.0
+cryptography>=42.0.5
