@@ -283,3 +283,14 @@ The items below are **not yet implemented** and represent planned engineering im
 - **ML-Based Predictive Hazard Forecasting:** Train statistical/ML time-series or classification models on accumulated historical inspection, environmental, and issue data to complement the current rule-based risk engine.
 - **Enhanced Document Parsing:** Supplement regex-based Tesseract extraction with layout-aware parsing or LLM/vision validation for scanned statutory certificates.
 - **Native Mobile Distribution:** Configure a production HTTPS endpoint in `capacitor.config.ts`, generate the `android/` native project, and add native push notifications for urgent escalations.
+
+
+## 🎥 Project Demonstration
+
+Watch the MineGuard project demonstration video:
+
+▶️ [Watch MineGuard Demo Video](https://drive.google.com/drive/folders/153ZCl8zO2gLXan3ca8eWIR-pgqrRr2qX?usp=sharing)
+
+The demonstration showcases the application's main features, workflows, and role-based dashboards.
+
+
